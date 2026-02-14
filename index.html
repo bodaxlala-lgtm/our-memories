@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title</title>بــــــــــــحـــــــــــبـــــــــك</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    text-align:center;
+    color:white;
+    overflow-x:hidden;
+    background:black;
+}
+
+canvas {
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.container {
+    padding:30px;
+}
+
+h1 {font-size:40px;}
+
+.counter {
+    font-size:25px;
+    margin:20px;
+    padding:15px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.2);
+}
+
+.gallery img {
+    width:220px;
+    border-radius:15px;
+    margin:10px;
+}
+
+button {
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    margin:10px;
+}
+
+#secretPage {display:none;}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container" id="mainPage">
+
+<h1>🤍🖇 قبل اي حاجه متزعليش يكرڤوتي</h1>
+
+<div class="counter" id="loveCounter"></div>
+
+<h2>🥺رساله ثغنونه</h2>
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+</div>
+
+<button onclick="showSecret()"> دوسي هنا يعلقه</button>
+
+<h2> 🌹🤍 اكتبيلي رسالة بقى</h2>
+<input type="text" id="messageInput" placeholder="اكتب حاجة حلوة..." style="padding:10px; border-radius:10px;">
+<button onclick="saveMessage()">احفظ الرسالة</button>
+
+<div id="messages"></div>
+
+</div>
+
+<div class="container" id="secretPage">
+<h1>المفاجأة ❤️</h1>
+<p> بصي كلامي مش جديد عليكي بس الطريقه جديده ويارب تعجبك ومتزعليش مني مهما طلعت ضغوطاتي عليكي بس اعرفي ان طول عمري هفضل احبك يبنوتي واعشقك يملبنتيييي واخليي بيكي يعسولتيي وكل عيد حب واحنا مع بعض وكل رمضان واحنا سوا وكل سنه ومدخلش غير يا اغلى ما ليا واغلى ما عندي بحبك يقلب  بدبوتكك 🖇💍💖</p>
+<button onclick="goBack()">رجوع</button>
+</div>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ====== عداد الحب ======
+const startDate = new Date("2025-08-28"); // غير التاريخ هنا
+const counter = document.getElementById("loveCounter");
+
+function updateCounter() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const minutes = Math.floor((diff / (1000*60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    counter.innerHTML = `
+    ${days} يوم <br> 
+    ${hours} ساعة <br>
+    ${minutes} دقيقة <br>
+    ${seconds} ثانية 
+    `;
+}
+setInterval(updateCounter,1000);
+
+// ====== صفحة سرية ======
+function showSecret(){
+    let pass = prompt("اكتبي عيد ميلادك يعلقه");
+    if(pass === "2652012"){ // غير كلمة السر هنا
+        document.getElementById("mainPage").style.display="none";
+        document.getElementById("secretPage").style.display="block";
+    } else {
+        alert("اكتبيه صح يملبنتي");
+    }
+}
+function goBack(){
+    document.getElementById("mainPage").style.display="block";
+    document.getElementById("secretPage").style.display="none";
+}
+
+// ====== حفظ الرسائل ======
+function saveMessage(){
+    let input = document.getElementById("messageInput");
+    let msg = input.value;
+    if(msg.trim() !== ""){
+        let div = document.createElement("p");
+        div.textContent = "💌 " + msg;
+        document.getElementById("messages").appendChild(div);
+        input.value="";
+    }
+}
+
+// ====== خلفية النجوم ======
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+for(let i=0;i<150;i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        radius:Math.random()*2,
+        speed:Math.random()*0.5
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+    stars.forEach(s=>{
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);
+        ctx.fill();
+        s.y += s.speed;
+        if(s.y > canvas.height) s.y=0;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
+<div class="gallery">
+<img src="love1.jpg">
+<img src="love2.jpg">
+<img src="love3.jpg">
+<img src="love4.jpg">
+<img src="love5.jpg">
+</div>
+<audio autoplay loop>
+<source src="amr_diab_de_law_etsab.mp3" type="audio/mpeg">
+</audio>
